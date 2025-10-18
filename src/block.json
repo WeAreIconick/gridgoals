@@ -1,0 +1,24 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "core/post-template",
+    "version": "1.0.0",
+    "title": "Grid Goals Post Template",
+    "category": "theme",
+    "icon": {
+        "src": "grid-view"
+    },
+    "description": "Post Template with uniform-height cards",
+    "keywords": [
+        "template",
+        "posts",
+        "uniform",
+        "height",
+        "cards"
+    ],
+    "textdomain": "grid-goals",
+    "editorScript": "file:./index.js",
+    "editorStyle": "file:./index.css",
+    "style": "file:./style-index.css",
+    "viewScript": "file:./view.js"
+}

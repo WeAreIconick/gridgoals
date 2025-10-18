@@ -1,0 +1,81 @@
+/**
+ * Uniform Height Post Template Styles
+ *
+ * Layout-only CSS to make all post cards the same height.
+ *
+ * @package GridGoals
+ * @since 1.0.1
+ */
+
+/* Uniform Height Template */
+.uniform-height-template {
+    display: grid;
+    gap: var(--grid-goals-gap, 2rem);
+    grid-auto-rows: min-content; /* Let grid size naturally to content */
+}
+
+/* WordPress built-in column classes */
+.uniform-height-template.is-grid-1 {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.uniform-height-template.is-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.uniform-height-template.is-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.uniform-height-template.is-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.uniform-height-template.is-grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.uniform-height-template.is-grid-6 {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+/* Individual Post Cards */
+.uniform-height-template > li {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* No fixed height - let CSS Grid handle it */
+}
+
+/* Card Content - Inner group that contains all content */
+.uniform-height-template > li > .wp-block-group {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Fill the card */
+}
+
+/* Fixed elements - don't shrink */
+.uniform-height-template .wp-block-post-title,
+.uniform-height-template .wp-block-post-date {
+    flex-shrink: 0;
+}
+
+/* Flexible excerpt - grows to push read more to bottom */
+.uniform-height-template .wp-block-post-excerpt {
+    flex-grow: 1; /* Takes all available space */
+    flex-shrink: 1; /* Can shrink if needed */
+    overflow: hidden; /* Hide overflow text */
+    display: -webkit-box;
+    -webkit-line-clamp: 8; /* Much more generous - 8 lines */
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+}
+
+/* Read more button - stays at bottom */
+.uniform-height-template .wp-block-group {
+    flex-shrink: 0;
+}
+
+.uniform-height-template .wp-block-group:last-child {
+    margin-top: auto; /* Push to bottom */
+}

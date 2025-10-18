@@ -1,0 +1,240 @@
+/**
+ * Grid Goals Editor Styles
+ *
+ * Styles specific to the block editor interface.
+ *
+ * @package GridGoals
+ * @since 1.0.0
+ */
+
+/* Block Inserter Preview */
+.block-editor-inserter__preview .grid-goals-query-loop {
+    padding: 1rem;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    background: #f9f9f9;
+}
+
+.block-editor-inserter__preview .grid-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0;
+}
+
+.block-editor-inserter__preview .grid-goals-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1rem;
+    font-size: 0.875rem;
+}
+
+.block-editor-inserter__preview .grid-goals-card__title {
+    font-size: 0.875rem;
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+}
+
+.block-editor-inserter__preview .grid-goals-card__excerpt {
+    font-size: 0.75rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Editor Block Styles */
+.wp-block-query.is-selected .grid-goals-query-loop {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+.wp-block-query.has-child-selected .grid-goals-query-loop {
+    outline: 1px solid #007cba;
+    outline-offset: 1px;
+}
+
+/* Inspector Controls */
+.components-panel__body-title .grid-goals-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Block Toolbar */
+.block-editor-block-toolbar .grid-goals-toolbar-button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Placeholder States */
+.grid-goals-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    background: #f0f0f0;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    color: #666;
+    font-style: italic;
+}
+
+.grid-goals-placeholder .dashicon {
+    font-size: 48px;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Loading States */
+.grid-goals-loading {
+    position: relative;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.grid-goals-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ccc;
+    border-top-color: #007cba;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Controls */
+.grid-goals-responsive-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.grid-goals-responsive-controls button {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.grid-goals-responsive-controls button.active {
+    background: #007cba;
+    color: white;
+    border-color: #007cba;
+}
+
+/* Block Validation */
+.grid-goals-validation-error {
+    padding: 12px;
+    background: #f8d7da;
+    border: 1px solid #f5c2c7;
+    border-radius: 4px;
+    color: #721c24;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.grid-goals-validation-error::before {
+    content: '⚠️';
+    margin-right: 8px;
+}
+
+/* Block Transform Indicators */
+.grid-goals-transform-indicator {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    background: #007cba;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    z-index: 1;
+}
+
+/* Editor-specific Card Styling */
+.editor-styles-wrapper .grid-goals-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: none;
+}
+
+.editor-styles-wrapper .grid-goals-card:hover {
+    transform: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Block Settings Panel */
+.block-editor-block-inspector .grid-goals-settings-panel {
+    border-top: 1px solid #ddd;
+    margin-top: 16px;
+    padding-top: 16px;
+}
+
+.block-editor-block-inspector .grid-goals-settings-panel h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Preview Mode */
+.grid-goals-preview-mode {
+    position: relative;
+}
+
+.grid-goals-preview-mode::before {
+    content: 'Preview Mode';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #007cba;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    z-index: 1;
+}
+
+/* Mobile Preview */
+@media (max-width: 768px) {
+    .block-editor-inserter__preview .grid-goals-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .block-editor-inserter__preview .grid-goals-card {
+        padding: 0.75rem;
+    }
+}
+
+/* Dark Mode Support for Editor */
+@media (prefers-color-scheme: dark) {
+    .block-editor-inserter__preview .grid-goals-query-loop {
+        background: #2d2d2d;
+        border-color: #555;
+    }
+    
+    .block-editor-inserter__preview .grid-goals-card {
+        background: #3d3d3d;
+        border-color: #666;
+        color: white;
+    }
+    
+    .grid-goals-placeholder {
+        background: #2d2d2d;
+        border-color: #555;
+        color: #ccc;
+    }
+}
+

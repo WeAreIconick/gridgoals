@@ -1,0 +1,52 @@
+{
+    "name": "grid-goals",
+    "version": "1.0.0",
+    "description": "Ultra-modern Post Template block variation with uniform-height cards",
+    "main": "build/index.js",
+    "scripts": {
+        "build": "wp-scripts build",
+        "start": "wp-scripts start",
+        "lint:js": "wp-scripts lint-js",
+        "lint:css": "wp-scripts lint-style",
+        "lint:pkg-json": "wp-scripts lint-pkg-json",
+        "format": "wp-scripts format",
+        "test": "wp-scripts test-unit-js"
+    },
+    "keywords": [
+        "wordpress",
+        "gutenberg",
+        "blocks",
+        "query-loop",
+        "grid",
+        "uniform-height",
+        "dynamic-excerpts"
+    ],
+    "author": "iconick",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/nick/grid-goals",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nick/grid-goals.git"
+    },
+    "bugs": {
+        "url": "https://github.com/nick/grid-goals/issues"
+    },
+    "devDependencies": {
+        "@wordpress/scripts": "^27.0.0"
+    },
+    "dependencies": {
+        "@wordpress/block-editor": "^12.0.0",
+        "@wordpress/blocks": "^12.0.0",
+        "@wordpress/components": "^25.0.0",
+        "@wordpress/hooks": "^4.0.0",
+        "@wordpress/i18n": "^4.0.0"
+    },
+    "browserslist": [
+        "extends @wordpress/browserslist-config"
+    ],
+    "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=8.0.0"
+    }
+}
+
